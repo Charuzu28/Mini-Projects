@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@layer components{
+  .button{
+    @apply bg-white text-black border rounded shadow-md py-1 px-3;  
+  }
+}
