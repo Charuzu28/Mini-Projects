@@ -1,5 +1,5 @@
 function gradeScore(score){
-    if(typeof score !== "number" || Number.isNaN(score) || score < 0) return "Invalid";
+    if(!Number.isFinite(score) || score < 0) return "Invalid";
     if(score < 60) return "Fail";
     if(score < 80) return "Pass";
     return "Excellent";
@@ -22,11 +22,25 @@ function gradeScore(score){
 //     return results;
 // }
 
-function gradeScores(scores){
-    return scores.map(gradeScore)
+// function gradeScores(scores){
+//     return scores.map(gradeScore)
+// }
+
+// function filterValidScores(scores){
+//     return scores.filter(score => Number.isFinite(score) && score >= 0);
+// }
+// // DRY method reusing the function
+// function gradeValidScores(scores){
+//     return filterValidScores(scores).map(gradeScore)
+// }
+
+function gradeValidScores(scores){
+    return scores.filter(score => Number.isFinite(score) && score >= 0)
+    .map(gradeScore)
 }
-
 const scores = [92,91, 65, 35, -5 , "Hello"];
-console.log(gradeScores(scores));
+console.log(gradeValidScores(scores));
 
 
+// map returns a new array because arrays should be treated as immutable.
+// By returning a new array, map avoids side effects, keeps the original data unchanged, and makes code predictable and easier to debug.
